@@ -34,8 +34,8 @@
         "locator": "Acta Arithmetica 34 (1977), printed pp. 88–89, Concluding remarks 1 and 5. Erdős Problems, Problem 195, maximum-length formulation.",
         "path": "README.md",
         "prior_credit": "Davis, Entringer, Graham, and Simmons proved the three-term guarantee for positive integers by an argument that also works for all integers. Geneson constructed an integer permutation avoiding six terms. Adenwalla constructed one avoiding five.",
-        "revision": "f2ed03c2c2d2788bc07b124411da3fdd83b86bf9",
-        "sha256": "50cf74bc6926c732cddd4fb3c8953c357ebf4f2e0091ff5fcbd8c3a995aedf83"
+        "revision": "1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
+        "sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453"
       },
       "state": "preparing",
       "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
