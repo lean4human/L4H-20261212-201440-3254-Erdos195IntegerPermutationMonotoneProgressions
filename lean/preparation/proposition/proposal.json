@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation is a bijection $p\\colon\\mathbb{N}\\to\\mathbb{Z}$.",
+      "id": "one-sided-permutation",
+      "lean_fragment": "∀ p : ℕ ≃ ℤ, erdos195HasMonotoneAP p k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has indices $i_0<\\cdots<i_{k-1}$ and integers $a$ and $d$ with $d\\ne 0$ such that $p(i_j)=a+jd$ for every $0\\le j<k$. The indices may have gaps.",
+      "id": "subsequence-order",
+      "lean_fragment": "∃ (indices : Fin k → ℕ) (a d : ℤ),\n    StrictMono indices ∧ d ≠ 0 ∧\n      ∀ j : Fin k, p (indices j) = a + (j.val : ℤ) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integers $a$ and $d$ with $d\\ne 0$ such that $p(i_j)=a+jd$ for every $0\\le j<k$. The indices may have gaps. The common difference can have either sign.",
+      "id": "signed-common-difference",
+      "lean_fragment": "(a d : ℤ),\n    StrictMono indices ∧ d ≠ 0 ∧\n      ∀ j : Fin k, p (indices j) = a + (j.val : ℤ) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(i_j)=a+jd$ for every $0\\le j<k$",
+      "id": "term-equation",
+      "lean_fragment": "∀ j : Fin k, p (indices j) = a + (j.val : ℤ) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the largest integer $k$ such that every one-sided permutation of $\\mathbb{Z}$ contains a monotone arithmetic progression of length $k$ as a subsequence?",
+      "id": "greatest-guaranteed-length",
+      "lean_fragment": "IsGreatest {k : ℕ | ∀ p : ℕ ≃ ℤ, erdos195HasMonotoneAP p k} 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target says that the largest length is $4$. A proof gives $k=4$",
+      "id": "proof-direction",
+      "lean_fragment": "IsGreatest {k : ℕ | ∀ p : ℕ ≃ ℤ, erdos195HasMonotoneAP p k} 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a disproof gives $k=3$ by the known bounds.",
+      "id": "disproof-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {k : ℕ | ∀ p : ℕ ≃ ℤ, erdos195HasMonotoneAP p k} 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses that four is the greatest length every enumeration must contain. A proof settles the answer at four. A disproof settles it at three using the established bounds.",
+      "credit": "Davis, Entringer, Graham, and Simmons asked the question and proved the three-term guarantee for positive integers. Their argument extends to all integers. Erdős and Graham discussed the one-sided integer case, and Thomas F. Bloom records its maximum-length form. Jesse Geneson showed how to avoid six terms, and Sarosh Adenwalla showed how to avoid five.",
+      "motivation": "An enumeration of all integers can break the order of many arithmetic progressions. The question asks how long a progression must still appear in order in every enumeration.",
+      "statement": "What is the largest integer $k$ such that every one-sided permutation of $\\mathbb{Z}$ contains a monotone arithmetic progression of length $k$ as a subsequence? The known bounds are $3\\le k\\le 4$. The Lean target says that the largest length is $4$. A proof gives $k=4$, and a disproof gives $k=3$ by the known bounds.",
+      "title": "Erdős Problem 195 on monotone arithmetic progressions in permutations of the integers"
+    },
+    "zh": {
+      "contribution": "形式化命题断言四项是每个排列都能保证的最大长度。证明成立就确定答案为四。若能否证，结合已知上下界就确定答案为三。",
+      "credit": "戴维斯、恩特林格、格雷厄姆和西蒙斯提出这一问题，并证明正整数排列必有三项。该论证也适用于全体整数。埃尔德什和格雷厄姆讨论了全体整数的单侧排列，托马斯·布卢姆的题库记录了求最大保证长度的表述。杰西·杰尼森构造了避开六项的排列，萨罗什·阿登瓦拉构造了避开五项的排列。",
+      "motivation": "把全体整数排成一个序列，可以打乱许多等差数列的出现顺序。原题问无论怎样排列，按出现顺序取出的单调等差子列，最长能保证有多少项。",
+      "statement": "求最大的整数 $k$，使整数集 $\\mathbb{Z}$ 的每个单侧排列都含有一条长为 $k$ 的单调等差子列。已知 $3\\le k\\le 4$。Lean 目标断言最大长度为 $4$。证明该命题即得 $k=4$，否证则由已知界得 $k=3$。",
+      "title": "埃尔德什第 195 题：整数排列中必现的单调等差数列"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3254-Erdos195IntegerPermutationMonotoneProgressions",
+  "review_scope": {
+    "boundary_cases": "Davis, Entringer, Graham, and Simmons prove the lower bound for positive integers in Fact 3 on printed page 83. In a bijection onto the integers, take the first value x and the first later value y greater than x. All preceding values are at most x. Surjectivity places twice y minus x in the list, and its value is greater than y, so it occurs later. This gives three with positive difference. Adenwalla's Theorem 1 in Section 2 of arXiv 2211.04451v7 gives one permutation avoiding length five in either direction. Every longer witness would have a five-term prefix with the same difference.",
+    "correspondence": {
+      "conclusion": "The greatest guaranteed length is four precisely when four is guaranteed and bounds all other guaranteed lengths.",
+      "correspondence": "The index map and integer formula realize the ordered arithmetic subsequence in the original literature. The known bounds reduce the maximum-length question to deciding whether four is guaranteed.",
+      "definitions": "A permutation is a bijection from the natural numbers to the integers. A strictly increasing map of finite term positions selects a subsequence whose values follow an integer start and signed step.",
+      "hypotheses": "The indices increase strictly, and the difference is nonzero. The selected indices may have gaps, and both signs of the difference are permitted.",
+      "reviewer": "site-review-hKNGHTIch8SdwhCPLZERFLkgFPixW8tXr3B7phTIwag",
+      "scope": "The question concerns one-sided enumerations of all integers and ordinary arithmetic in the integers. Section 6, Question 1 of Adenwalla explicitly includes this case.",
+      "source_statement": "Davis and coauthors' concluding remarks 1 and 5 ask whether four terms are forced in a one-sided permutation of all integers. Bloom's Erdős Problem 195 asks for the greatest guaranteed length."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines both the subsequence predicate and the closed proposition. The historical bounds come from the cited papers. The pinned Formal Conjectures source at 9bc65daced6ad17f08f3fada894af359ce75c38b supplies a comparison statement and a list-based definition. This is a semantic review of the frozen Lean text.",
+    "domains": "Natural indices with their usual order encode one-sided sequences. The values, start, and difference are integers. The length and the finite term positions count actual terms.",
+    "nonvacuity": "The alternating enumeration of zero and the positive and negative integers shows that such bijections exist. The three-term guarantee supplies a member of the set. The upper bound of four makes the greatest member well-defined. The zero and one conventions do not change the maximum.",
+    "preparer": "site-publication-1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
+    "reviewer": "site-review-hKNGHTIch8SdwhCPLZERFLkgFPixW8tXr3B7phTIwag",
+    "source_sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453",
+    "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. A. Davis",
+      "R. C. Entringer",
+      "Ronald L. Graham",
+      "G. J. Simmons"
+    ],
+    "locator": "Acta Arithmetica 34 (1977), printed pp. 88–89, Concluding remarks 1 and 5. Erdős Problems, Problem 195, maximum-length formulation.",
+    "path": "README.md",
+    "prior_credit": "Davis, Entringer, Graham, and Simmons proved the three-term guarantee for positive integers by an argument that also works for all integers. Geneson constructed an integer permutation avoiding six terms. Adenwalla constructed one avoiding five.",
+    "revision": "1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
+    "sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453"
+  },
+  "source_digest": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453",
+  "sources": {
+    "README.md": {
+      "sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A monotone arithmetic progression in its order of appearance. -/\ndef erdos195HasMonotoneAP (p : ℕ ≃ ℤ) (k : ℕ) : Prop :=\n  ∃ (indices : Fin k → ℕ) (a d : ℤ),\n    StrictMono indices ∧ d ≠ 0 ∧\n      ∀ j : Fin k, p (indices j) = a + (j.val : ℤ) * d\n\n/-- The largest length forced in every one-sided integer permutation is four. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest {k : ℕ | ∀ p : ℕ ≃ ℤ, erdos195HasMonotoneAP p k} 4\n",
+    "state": "preparing",
+    "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
+  },
+  "target_id": "proposition"
+}
