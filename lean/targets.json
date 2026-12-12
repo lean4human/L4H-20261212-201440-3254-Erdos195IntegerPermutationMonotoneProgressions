@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-3254-Erdos195IntegerPermutationMonotoneProgressions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What is the largest integer $k$ such that every one-sided permutation of $\\mathbb{Z}$ contains a monotone arithmetic progression of length $k$ as a subsequence? The known bounds are $3\\le k\\le 4$. The Lean target says that the largest length is $4$. A proof gives $k=4$, and a disproof gives $k=3$ by the known bounds.",
+          "title": "Erdős Problem 195 on monotone arithmetic progressions in permutations of the integers",
+          "value": "The formal target records the exact extremal value as a proposition. Its two possible outcomes determine the requested length using the published bounds."
+        },
+        "zh": {
+          "statement": "求最大的整数 $k$，使整数集 $\\mathbb{Z}$ 的每个单侧排列都含有一条长为 $k$ 的单调等差子列。已知 $3\\le k\\le 4$。Lean 目标断言最大长度为 $4$。证明该命题即得 $k=4$，否证则由已知界得 $k=3$。",
+          "title": "埃尔德什第 195 题：整数排列中必现的单调等差数列",
+          "value": "形式化目标将精确极值写成命题。结合已发表的上下界，两个判定方向分别给出原题所求的一个确切长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. A. Davis",
+          "R. C. Entringer",
+          "Ronald L. Graham",
+          "G. J. Simmons"
+        ],
+        "locator": "Acta Arithmetica 34 (1977), printed pp. 88–89, Concluding remarks 1 and 5. Erdős Problems, Problem 195, maximum-length formulation.",
+        "path": "README.md",
+        "prior_credit": "Davis, Entringer, Graham, and Simmons proved the three-term guarantee for positive integers by an argument that also works for all integers. Geneson constructed an integer permutation avoiding six terms. Adenwalla constructed one avoiding five.",
+        "revision": "f2ed03c2c2d2788bc07b124411da3fdd83b86bf9",
+        "sha256": "50cf74bc6926c732cddd4fb3c8953c357ebf4f2e0091ff5fcbd8c3a995aedf83"
+      },
+      "state": "preparing",
+      "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
+    }
+  }
 }
