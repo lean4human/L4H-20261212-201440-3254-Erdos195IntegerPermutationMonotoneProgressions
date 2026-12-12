@@ -24,6 +24,30 @@
           "value": "形式化目标将精确极值写成命题。结合已发表的上下界，两个判定方向分别给出原题所求的一个确切长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Davis, Entringer, Graham, and Simmons prove the lower bound for positive integers in Fact 3 on printed page 83. In a bijection onto the integers, take the first value x and the first later value y greater than x. All preceding values are at most x. Surjectivity places twice y minus x in the list, and its value is greater than y, so it occurs later. This gives three with positive difference. Adenwalla's Theorem 1 in Section 2 of arXiv 2211.04451v7 gives one permutation avoiding length five in either direction. Every longer witness would have a five-term prefix with the same difference.",
+        "correspondence": {
+          "conclusion": "The greatest guaranteed length is four precisely when four is guaranteed and bounds all other guaranteed lengths.",
+          "correspondence": "The index map and integer formula realize the ordered arithmetic subsequence in the original literature. The known bounds reduce the maximum-length question to deciding whether four is guaranteed.",
+          "definitions": "A permutation is a bijection from the natural numbers to the integers. A strictly increasing map of finite term positions selects a subsequence whose values follow an integer start and signed step.",
+          "hypotheses": "The indices increase strictly, and the difference is nonzero. The selected indices may have gaps, and both signs of the difference are permitted.",
+          "reviewer": "site-review-hKNGHTIch8SdwhCPLZERFLkgFPixW8tXr3B7phTIwag",
+          "scope": "The question concerns one-sided enumerations of all integers and ordinary arithmetic in the integers. Section 6, Question 1 of Adenwalla explicitly includes this case.",
+          "source_statement": "Davis and coauthors' concluding remarks 1 and 5 ask whether four terms are forced in a one-sided permutation of all integers. Bloom's Erdős Problem 195 asks for the greatest guaranteed length."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines both the subsequence predicate and the closed proposition. The historical bounds come from the cited papers. The pinned Formal Conjectures source at 9bc65daced6ad17f08f3fada894af359ce75c38b supplies a comparison statement and a list-based definition. This is a semantic review of the frozen Lean text.",
+        "domains": "Natural indices with their usual order encode one-sided sequences. The values, start, and difference are integers. The length and the finite term positions count actual terms.",
+        "evidence": {
+          "audit_sha256": "3cc653310897b520c9c996e47a3b678f675ff96bd01c196c0c63faf87a4908f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28bc6e9ba1f2cab7ebdfb400413ec6672f8dada4556ba0befce868814441c3a9"
+        },
+        "nonvacuity": "The alternating enumeration of zero and the positive and negative integers shows that such bijections exist. The three-term guarantee supplies a member of the set. The upper bound of four makes the greatest member well-defined. The zero and one conventions do not change the maximum.",
+        "preparer": "site-publication-1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
+        "reviewer": "site-review-hKNGHTIch8SdwhCPLZERFLkgFPixW8tXr3B7phTIwag",
+        "source_sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453",
+        "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
+      },
       "source": {
         "authors": [
           "J. A. Davis",
@@ -37,7 +61,7 @@
         "revision": "1b62a7dc0b7b56e98bc494a80f124cd9137613bc",
         "sha256": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25b3402add9404505250e3822f38db326e1bdefea44c04bcd8405cc34ee3335a"
     }
   }

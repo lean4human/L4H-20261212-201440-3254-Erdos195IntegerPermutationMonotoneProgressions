@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Starting the natural indices at zero instead of one preserves their order.",
+      "clause": "one-sided-permutation",
+      "conclusion": "The target quantifies over every one-sided permutation of all integers.",
+      "definitions": "An equivalence supplies a forward enumeration of every integer and a unique inverse position for each value.",
+      "dependencies": "The type ℕ ≃ ℤ expresses injectivity and surjectivity together.",
+      "hypotheses": "The bijection has no order or sign restriction.",
+      "nonvacuity": "The sequence zero, one, minus one, two, minus two, and so on gives such a bijection.",
+      "quantifiers": "Each guaranteed length is tested against every bijection from the natural numbers to the integers.",
+      "scope_and_credit": "Davis and coauthors' items 1 and 5 give the singly infinite question for all integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first m indices of a witness of length k form a witness of length m whenever m is at most k.",
+      "clause": "subsequence-order",
+      "conclusion": "The witness identifies an ordered subsequence of exactly the requested length.",
+      "definitions": "Fin k supplies exactly k positions and StrictMono places them in increasing order of appearance.",
+      "dependencies": "The fixed upstream HasMonotoneAP uses a list with pairwise increasing indices. Enumerating the finite index map yields that list, and indexing such a list yields the map.",
+      "hypotheses": "The selected indices may have arbitrary gaps.",
+      "nonvacuity": "In the enumeration zero, one, minus one, two, minus two, the indices zero, one, and three select the increasing triple zero, one, two.",
+      "quantifiers": "For a fixed permutation and length, one strictly ordered index map and one pair of progression parameters must work for all term positions.",
+      "scope_and_credit": "Erdős and Graham's 1979 treatment defines the progression by increasing indices in the original enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths zero and one a difference of one is available. At length one the start is the chosen value.",
+      "clause": "signed-common-difference",
+      "conclusion": "The helper accepts increasing and decreasing arithmetic subsequences.",
+      "definitions": "A positive difference makes the selected values increase, and a negative difference makes them decrease.",
+      "dependencies": "For positive length, a reversed upstream arithmetic list with start a and step d is generated from a plus (k minus one) times d with step minus d.",
+      "hypotheses": "The difference must be nonzero. Injectivity already enforces this for a witness of length at least two.",
+      "nonvacuity": "The same enumeration supplies the increasing subsequence one, two, three and the decreasing subsequence minus one, minus two, minus three.",
+      "quantifiers": "The start and signed difference are existential integers shared by every selected term.",
+      "scope_and_credit": "Erdős and Graham in 1979 and 1980 and Adenwalla in Section 1 explicitly include both directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At position zero the selected value is the start. The last position is k minus one when k is positive.",
+      "clause": "term-equation",
+      "conclusion": "Each adjacent pair of selected terms has difference d. Conversely, repeated addition of a fixed difference gives the displayed equation.",
+      "definitions": "The term at position j is the start plus j times the same integer step.",
+      "dependencies": "On the integers, the natural scalar multiples in the upstream list equal multiplication by the cast position.",
+      "hypotheses": "The position is cast to the integers before multiplication, so signed steps use integer arithmetic.",
+      "nonvacuity": "The ordered values zero, two, and four meet the equation at positions zero, one, and two with start zero and step two.",
+      "quantifiers": "The equation holds for every position from zero through k minus one.",
+      "scope_and_credit": "The equation expresses the equal successive differences used in the source definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every witness of length at least five contains its first five terms as a valid witness. One permutation avoiding five excludes all those lengths from the guaranteed set.",
+      "clause": "greatest-guaranteed-length",
+      "conclusion": "The target states that four is the largest guaranteed length.",
+      "definitions": "IsGreatest requires membership of the displayed candidate and an upper bound on every member of the same set.",
+      "dependencies": "A bounded nonempty set of natural numbers has a greatest member equal to its supremum, the quantity used by upstream erdos_195.",
+      "hypotheses": "Lengths are natural numbers. A length in the source counts terms, so natural lengths cover the possible maxima.",
+      "nonvacuity": "The three-term argument makes the guaranteed set nonempty. The five-term avoidance example makes it bounded.",
+      "quantifiers": "The set includes k exactly when every permitted permutation has a witness of length k, with the witness allowed to depend on the permutation.",
+      "scope_and_credit": "Bloom's Problem 195 states the maximum-length question. Adenwalla's Theorem 1 supplies the bound of four on that maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the known upper bound, proving that every permutation contains four terms suffices for the target.",
+      "clause": "proof-direction",
+      "conclusion": "A proof of the whole target answers the original question with four.",
+      "definitions": "Membership in the guaranteed set means that every permutation has the required subsequence.",
+      "dependencies": "Greatest membership and the upper-bound conjunct together give an attained maximum of four.",
+      "hypotheses": "Adenwalla's one-sided avoiding permutation gives the upper-bound conjunct independently of the four-term guarantee.",
+      "nonvacuity": "The proof would decide whether four joins the guaranteed lengths, which already include three.",
+      "quantifiers": "A proof gives a four-term witness for every permutation and bounds every guaranteed length by four.",
+      "scope_and_credit": "Adenwalla proves five-term avoidance. His Question 1 leaves the four-term guarantee to be decided.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single permutation avoiding four terms also avoids every longer progression by truncation.",
+      "clause": "disproof-direction",
+      "conclusion": "Three remains a member, and all members are at most three. A disproof therefore answers the original question with three.",
+      "definitions": "Four can fail to be greatest here only by failing membership, since every guaranteed length is already at most four.",
+      "dependencies": "The reduction uses both published bounds and natural-number discreteness. It also applies directly if a disproof starts by exhibiting a permutation avoiding four.",
+      "hypotheses": "Davis and coauthors' Fact 3 supplies the three-term guarantee by the first-larger-term argument, which uses only surjectivity onto integers above the first value.",
+      "nonvacuity": "For any permutation, let x be its first term and y its first later term above x. The integer twice y minus x occurs after y and completes an increasing triple.",
+      "quantifiers": "With the established upper-bound conjunct, a disproof negates the universal four-term guarantee. Classically this gives one bijection with no four-term witness.",
+      "scope_and_credit": "The counterexample would answer the all-integers branch of Adenwalla's Question 1 for one-sided permutations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28bc6e9ba1f2cab7ebdfb400413ec6672f8dada4556ba0befce868814441c3a9",
+  "repository": "lean4human/L4H-20261212-201440-3254-Erdos195IntegerPermutationMonotoneProgressions",
+  "reviewer_operation": "site-review-hKNGHTIch8SdwhCPLZERFLkgFPixW8tXr3B7phTIwag",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Davis and coauthors ask whether every singly infinite positive-integer permutation has four terms in concluding remark 1 and extend the question to all integers in item 5 on printed pages 88 and 89. The index formulation is Bloom's E195. Erdős and Graham's 1979 and 1980 definitions and the pinned upstream Lean docstring explicitly allow both increasing and decreasing progressions in index order. Davis, Entringer, Graham, and Simmons prove the lower bound for positive integers in Fact 3 on printed page 83. In a bijection onto the integers, take the first value x and the first later value y greater than x. All preceding values are at most x. Surjectivity places twice y minus x in the list, and its value is greater than y, so it occurs later. This gives three with positive difference. Adenwalla's Theorem 1 in Section 2 of arXiv 2211.04451v7 gives one permutation avoiding length five in either direction. Every longer witness would have a five-term prefix with the same difference. Adenwalla's witness concatenates zero, the first finite block, minus one, and the remaining finite blocks. The blocks partition all other integers, so this is a bijection with natural indices. The proof orders residues modulo eight alternately in a fixed order and its reverse. Each block avoids triples, and no four-term progression can split two and two across consecutive blocks. Nonzero steps modulo eight are excluded by the two residue orders. A step divisible by eight descends to the preceding pair of blocks after subtracting the common residue and dividing by eight. I checked both recursive residue orders directly because the displayed even-to-odd residue string in Case 2a has a repeated four where the odd block has a five. The check rules out all two-and-two patterns with nonzero difference modulo eight. The six divisible-step base candidates all place their last two terms in reverse order. The finite prefix ending at minus one contains no ordered triple. This excludes minus one in the third, fourth, or fifth position. If it is second, the last three terms have absolute value at most twenty-five and occur after minus one, so they lie in the second block. Zero can occur only first. When the second term is in block i and the third term is in a later block, the step has absolute value less than twice eight to the power i. This puts the third through fifth terms below the magnitude threshold for block i plus two, so all three lie in block i plus one. When the second and third terms share block i, the same step bound puts the fourth and fifth in block i plus one. The bound holds at the endpoints because the earlier values lie between minus eight to the power i and eight to the power i minus one. These cases use the absolute step and cover both directions. Let the guaranteed set consist of the natural lengths that occur in every permitted permutation. It contains three, and four is an upper bound. IsGreatest at four is therefore equivalent to the universal four-term guarantee. A proof makes the maximum four. Under a disproof, four is absent, so every guaranteed length is at most three and the maximum is three. Geneson's Proposition 1 establishes six-term avoidance as an earlier, weaker bound. Adenwalla's Question 1 remains open in the cited version, and the partial bounds are correctly recorded as background.",
+  "source_digest": "6c01f022a3a521e3a9b69e3a99ce790cd03815bf43ac2011a26ebc41b4a6e453",
+  "target_id": "proposition"
+}
